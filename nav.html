@@ -1358,31 +1358,7 @@
       `;
 
         try {
-            let data;
-
-            try {
-                // 尝试从实际API获取数据
-                const response = await fetch('https://api.example.com/sites', {
-                    method: 'GET',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
-                    signal: AbortSignal.timeout(5000) // 5秒超时
-                });
-
-                if (!response.ok) {
-                    throw new Error(`HTTP error! Status: ${response.status}`);
-                }
-
-                data = await response.json();
-                console.log('从API加载网站数据成功');
-            } catch (apiError) {
-                console.warn('API请求失败，使用mock网站数据', apiError);
-                // API请求失败，使用mock数据
-                await new Promise(resolve => setTimeout(resolve, 600)); // 模拟网络延迟
-                data = {status: 'success', data: mockSitesData};
-            }
-
+            let data = {status: 'success', data: mockSitesData};
             if (data && (data.status === 'success' || data.status === 200)) {
                 sitesData = data.data || data.sites || [];
 
